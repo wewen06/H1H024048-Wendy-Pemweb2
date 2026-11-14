@@ -17,6 +17,10 @@ func Daftarkan(app *fiber.App) {
 
 	mahasiswa := api.Group("/mahasiswa")
 	mahasiswa.Get("/", handler.DaftarMahasiswa)
+	mahasiswa.Post("/", handler.BuatMahasiswa)
+	// Route statis /nim/:nim harus didaftarkan sebelum /:id
 	mahasiswa.Get("/nim/:nim", handler.DetailByNim)
 	mahasiswa.Get("/:id", handler.DetailMahasiswa)
+	mahasiswa.Put("/:id", handler.PerbaruiMahasiswa)
+	mahasiswa.Delete("/:id", handler.HapusMahasiswa)
 }
