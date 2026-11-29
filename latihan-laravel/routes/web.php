@@ -36,7 +36,7 @@ Route::get('/cari-mahasiswa', [MahasiswaController::class, 'cari']);
 use App\Http\Controllers\MatakuliahController;
  
 Route::get('/matakuliah-data', [MatakuliahController::class, 'index'])
-    ->name('matakuliah.index');
+    ->name('matakuliah-data.index');
  
 Route::get('/matakuliah-data/{kode}', [MatakuliahController::class, 'show'])
-    ->name('matakuliah.show');
+    ->name('matakuliah-data.show');
