@@ -3,6 +3,8 @@ package config
 import (
 	"log"
 
+	"golang.org/x/crypto/bcrypt"
+
 	"latihan-fiber-api/internal/model"
 )
 
@@ -10,6 +12,8 @@ func Migrasi() {
 	err := DB.AutoMigrate(
 		&model.ProgramStudi{},
 		&model.Mahasiswa{},
+		&model.Pengguna{},
+		&model.TokenDaftarHitam{},
 	)
 	if err != nil {
 		log.Fatal("Gagal menjalankan migrasi: ", err)
@@ -21,6 +25,7 @@ func Migrasi() {
 func DataAwal() {
 	isiProgramStudi()
 	isiMahasiswa()
+	isiPengguna()
 }
 
 func isiProgramStudi() {
@@ -76,4 +81,48 @@ func isiMahasiswa() {
 	}
 
 	log.Println("Data awal mahasiswa dibuat")
+}
+
+// isiPengguna membuat akun admin dan dosen untuk menguji otorisasi peran.
+// Registrasi publik hanya menghasilkan peran "mahasiswa".
+func isiPengguna() {
+	akun := []struct {
+		Nama  string
+		Email string
+		Sandi string
+		Peran string
+	}{
+		{"Administrator", "admin@example.com", "admin12345", "admin"},
+		{"Dosen Pengampu", "dosen@example.com", "dosen12345", "dosen"},
+	}
+
+	for i := 0; i < len(akun); i++ {
+		var jumlah int64
+
+		DB.Model(&model.Pengguna{}).Where("email = ?", akun[i].Email).Count(&jumlah)
+		if jumlah > 0 {
+			continue
+		}
+
+		hash, err := bcrypt.GenerateFromPassword([]byte(akun[i].Sandi), bcrypt.DefaultCost)
+		if err != nil {
+			log.Println("Gagal membuat hash akun awal: ", err)
+			continue
+		}
+
+		pengguna := model.Pengguna{
+			Nama:      akun[i].Nama,
+			Email:     akun[i].Email,
+			KataSandi: string(hash),
+			Peran:     akun[i].Peran,
+		}
+
+		err = DB.Create(&pengguna).Error
+		if err != nil {
+			log.Println("Gagal membuat akun awal: ", err)
+			continue
+		}
+
+		log.Println("Akun awal dibuat: ", akun[i].Email)
+	}
 }

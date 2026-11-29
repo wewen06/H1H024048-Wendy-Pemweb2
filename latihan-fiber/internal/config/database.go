@@ -21,8 +21,15 @@ func HubungkanBasisData(konf Konfigurasi) {
 		konf.DbNama,
 	)
 
+	// Pengembangan: tampilkan semua SQL. Produksi: hanya peringatan dan galat,
+	// agar log tidak membengkak dan tidak memuat data pengguna.
+	tingkatLog := gormLogger.Info
+	if konf.Lingkungan == "production" {
+		tingkatLog = gormLogger.Warn
+	}
+
 	koneksi, err := gorm.Open(mysql.Open(dsn), &gorm.Config{
-		Logger: gormLogger.Default.LogMode(gormLogger.Info),
+		Logger: gormLogger.Default.LogMode(tingkatLog),
 	})
 	if err != nil {
 		log.Fatal("Gagal terhubung ke basis data: ", err)

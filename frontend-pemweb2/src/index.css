@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2937;
+  background: #f9fafb;
+}
+
+.wadah {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.bilah-atas {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: #1e3a8a;
+  color: #fff;
+}
+
+.bilah-atas a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.bilah-atas .ruang {
+  flex: 1;
+}
+
+.lencana {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #fbbf24;
+  color: #1f2937;
+}
+
+button,
+.tombol {
+  padding: 8px 14px;
+  border: 1px solid #1e3a8a;
+  border-radius: 6px;
+  background: #1e3a8a;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.sekunder,
+.tombol.sekunder {
+  background: #fff;
+  color: #1e3a8a;
+}
+
+button.bahaya {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+input[type='checkbox'] {
+  width: auto;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.baris-isian {
+  margin-bottom: 14px;
+}
+
+.pesan-galat {
+  color: #b91c1c;
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.pesan-sukses {
+  color: #15803d;
+  margin: 8px 0;
+}
+
+.bar-alat {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th,
+td {
+  border: 1px solid #d1d5db;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: #e5e7eb;
+}
+
+.kartu {
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 24px;
+}

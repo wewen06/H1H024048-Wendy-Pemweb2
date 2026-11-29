@@ -9,6 +9,7 @@ import (
 
 	"latihan-fiber-api/internal/model"
 	"latihan-fiber-api/internal/repository"
+	"latihan-fiber-api/internal/validasi"
 )
 
 func DaftarMahasiswa(c fiber.Ctx) error {
@@ -104,8 +105,14 @@ func BuatMahasiswa(c fiber.Ctx) error {
 		return fiber.NewError(fiber.StatusBadRequest, "Format body tidak valid")
 	}
 
-	if permintaan.ProgramStudiID == 0 || permintaan.Nim == "" || permintaan.Nama == "" || permintaan.Email == "" {
-		return fiber.NewError(fiber.StatusBadRequest, "program_studi_id, nim, nama, dan email wajib diisi")
+	// Modul 8: validasi memakai tag validate pada PermintaanMahasiswa
+	galat := validasi.Periksa(permintaan)
+	if galat != nil {
+		return c.Status(fiber.StatusUnprocessableEntity).JSON(fiber.Map{
+			"sukses": false,
+			"pesan":  "Data yang dikirim tidak valid",
+			"galat":  galat,
+		})
 	}
 
 	aktif := true
@@ -153,11 +160,21 @@ func PerbaruiMahasiswa(c fiber.Ctx) error {
 		return fiber.NewError(fiber.StatusNotFound, "Mahasiswa tidak ditemukan")
 	}
 
-	var permintaan PermintaanMahasiswa
+	// Modul 10: PUT memakai struct khusus dengan semua field opsional
+	var permintaan PermintaanPerbaruiMahasiswa
 
 	err = c.Bind().Body(&permintaan)
 	if err != nil {
 		return fiber.NewError(fiber.StatusBadRequest, "Format body tidak valid")
+	}
+
+	galat := validasi.Periksa(permintaan)
+	if galat != nil {
+		return c.Status(fiber.StatusUnprocessableEntity).JSON(fiber.Map{
+			"sukses": false,
+			"pesan":  "Data yang dikirim tidak valid",
+			"galat":  galat,
+		})
 	}
 
 	if permintaan.Nama != "" {

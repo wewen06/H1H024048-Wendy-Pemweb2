@@ -45,6 +45,8 @@ func main() {
 	log.Fatal(app.Listen(":" + konf.Port))
 }
 
+// penanganGalat memastikan SEMUA galat berbentuk {"sukses": false, "pesan": "..."}
+// sama seperti respons validasi. Detail teknis hanya masuk ke log server.
 func penanganGalat(c fiber.Ctx, err error) error {
 	kode := fiber.StatusInternalServerError
 	pesan := "Terjadi kesalahan pada server"
@@ -53,6 +55,10 @@ func penanganGalat(c fiber.Ctx, err error) error {
 	if errors.As(err, &galatFiber) {
 		kode = galatFiber.Code
 		pesan = galatFiber.Message
+	}
+
+	if kode == fiber.StatusInternalServerError {
+		log.Println("Galat internal:", err.Error())
 	}
 
 	return c.Status(kode).JSON(fiber.Map{
